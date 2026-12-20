@@ -194,10 +194,11 @@ Item {
   property bool isRemixOverlayActive: (deckTypeProp.value == DeckType.Remix) && mixerStemOverlayProp.value && fxSectionLayer === FXSectionLayer.mixer
 
   // Effect unit properties
-  AppProperty { id: fxUnitType; path: "app.traktor.fx." + fxUnitIdx + ".type"; onValueChanged: onFxChanged() }
-  AppProperty { id: fxSelect1; path: "app.traktor.fx." + fxUnitIdx + ".select.1"; onValueChanged: onFxChanged() }
-  AppProperty { id: fxSelect2; path: "app.traktor.fx." + fxUnitIdx + ".select.2" }
-  AppProperty { id: fxSelect3; path: "app.traktor.fx." + fxUnitIdx + ".select.3" }
+  AppProperty { id: fxUnitType; path: "app.traktor.fx." + fxUnitIdx + ".type"; onValueChanged: lastTouchedKnob = 1 }
+  // AppProperty { id: fxSelect1; path: "app.traktor.fx." + fxUnitIdx + ".select.1"; onValueChanged: lastTouchedKnob = (fxUnitType.value == 0) ? 2 : 1 }
+  AppProperty { id: fxSelect1; path: "app.traktor.fx." + fxUnitIdx + ".select.1"; onValueChanged: lastTouchedKnob = 2 }
+  AppProperty { id: fxSelect2; path: "app.traktor.fx." + fxUnitIdx + ".select.2"; onValueChanged: lastTouchedKnob = 3 }
+  AppProperty { id: fxSelect3; path: "app.traktor.fx." + fxUnitIdx + ".select.3"; onValueChanged: lastTouchedKnob = 4 }
   AppProperty { id: fxDryWet; path: "app.traktor.fx." + fxUnitIdx + ".dry_wet" }
   AppProperty { id: fxParameterName1; path: "app.traktor.fx." + fxUnitIdx + ".knobs.1.name" }
   AppProperty { id: fxParameterName2; path: "app.traktor.fx." + fxUnitIdx + ".knobs.2.name" }
@@ -280,10 +281,10 @@ Item {
 
   }
 
-  function onFxChanged()
-  {
-    lastTouchedKnob = 1;
-  }
+  // function onFxChanged()
+  // {
+    // lastTouchedKnob = 1;
+  // }
 
   function onLayerChanged()
   {

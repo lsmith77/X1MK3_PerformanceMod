@@ -46,12 +46,17 @@ Item {
   AppProperty { id: deckBPlayProp; path: "app.traktor.decks.2.play" }
   AppProperty { id: deckCPlayProp; path: "app.traktor.decks.3.play" }
   AppProperty { id: deckDPlayProp; path: "app.traktor.decks.4.play" }
-  AppProperty { id: deckALevelProp; path: "app.traktor.mixer.channels.1.level.prefader.linear.sum" }
-  AppProperty { id: deckBLevelProp; path: "app.traktor.mixer.channels.2.level.prefader.linear.sum" }
-  AppProperty { id: deckCLevelProp; path: "app.traktor.mixer.channels.3.level.prefader.linear.sum" }
-  AppProperty { id: deckDLevelProp; path: "app.traktor.mixer.channels.4.level.prefader.linear.sum" }
+  // AppProperty { id: deckALevelProp; path: "app.traktor.mixer.channels.1.level.prefader.linear.sum" }
+  // AppProperty { id: deckBLevelProp; path: "app.traktor.mixer.channels.2.level.prefader.linear.sum" }
+  // AppProperty { id: deckCLevelProp; path: "app.traktor.mixer.channels.3.level.prefader.linear.sum" }
+  // AppProperty { id: deckDLevelProp; path: "app.traktor.mixer.channels.4.level.prefader.linear.sum" }
+  AppProperty { id: deckALevelProp; path: "app.traktor.mixer.channels.1.level.prefader.linear.meter" }
+  AppProperty { id: deckBLevelProp; path: "app.traktor.mixer.channels.2.level.prefader.linear.meter" }
+  AppProperty { id: deckCLevelProp; path: "app.traktor.mixer.channels.3.level.prefader.linear.meter" }
+  AppProperty { id: deckDLevelProp; path: "app.traktor.mixer.channels.4.level.prefader.linear.meter" }
   // readonly property real metersFactor: 0.8
-  readonly property real metersFactor: 0.7
+  // readonly property real metersFactor: 0.7
+  readonly property real metersFactor: 0.95
 
   AppProperty { id: masterLevelProp; path: "app.traktor.mixer.master.level.sum" }
   AppProperty { id: masterLevelClipProp; path: "app.traktor.mixer.master.level.clip.sum" }
@@ -275,7 +280,8 @@ Item {
             left: parent.left
             bottom: parent.bottom
           }
-          source: "Images/EQMeter_bipolar.png"
+          // source: "Images/EQMeter_bipolar.png"
+          source: "Images/EQMeter_unipolar.png"
 
           Rectangle {
             anchors {
@@ -287,12 +293,27 @@ Item {
             color: "white"
             height: customDeckSwitchAcVariantProp.value ? (Math.min(deckALevelProp.value * parent.height * metersFactor, 38)) : (Math.min(deckCLevelProp.value * parent.height * metersFactor, 38))
           }
+          
+          // Channel Orange
+          Rectangle
+          {
+            anchors {
+                left: parent.left
+                right: parent.right
+                bottom: parent.bottom
+                bottomMargin: 24
+            }
+
+            color: "white"
+            height: 2
+          }
 
         }
         
         Rectangle {
           // color: ( (deckAssignmentProp.value == DeviceAssignment.decks_a_c) || (deckAssignmentProp.value == DeviceAssignment.decks_c_a) || (deckAssignmentProp.value == DeviceAssignment.decks_c_d) ) ? "white" : "black"
-          color: ( ( customDeckSwitchAcVariantProp.value && (deckALevelProp.value > 1.5) ) || ( !customDeckSwitchAcVariantProp.value && (deckCLevelProp.value > 1.5) ) ) ? "white" : "black"
+          // color: ( ( customDeckSwitchAcVariantProp.value && (deckALevelProp.value > 1.5) ) || ( !customDeckSwitchAcVariantProp.value && (deckCLevelProp.value > 1.5) ) ) ? "white" : "black"
+          color: ( ( customDeckSwitchAcVariantProp.value && (deckALevelProp.value > 0.99) ) || ( !customDeckSwitchAcVariantProp.value && (deckCLevelProp.value > 0.99) ) ) ? "white" : "black"
           anchors {
             right: parent.right
             rightMargin: 6
@@ -316,7 +337,8 @@ Item {
           horizontalAlignment: Text.AlignRight
           text: customDeckSwitchAcVariantProp.value ? "A" : "C"
           // color: ( (deckAssignmentProp.value == DeviceAssignment.decks_a_c) || (deckAssignmentProp.value == DeviceAssignment.decks_c_a) || (deckAssignmentProp.value == DeviceAssignment.decks_c_d) ) ? "black" : "white"
-          color: ( ( customDeckSwitchAcVariantProp.value && (deckALevelProp.value > 1.5) ) || ( !customDeckSwitchAcVariantProp.value && (deckCLevelProp.value > 1.5) ) ) ? "black" : "white"
+          // color: ( ( customDeckSwitchAcVariantProp.value && (deckALevelProp.value > 1.5) ) || ( !customDeckSwitchAcVariantProp.value && (deckCLevelProp.value > 1.5) ) ) ? "black" : "white"
+          color: ( ( customDeckSwitchAcVariantProp.value && (deckALevelProp.value > 0.99) ) || ( !customDeckSwitchAcVariantProp.value && (deckCLevelProp.value > 0.99) ) ) ? "black" : "white"
         }
 
       }
@@ -336,7 +358,8 @@ Item {
             left: parent.left
             bottom: parent.bottom
           }
-          source: "Images/EQMeter_bipolar.png"
+          // source: "Images/EQMeter_bipolar.png"
+          source: "Images/EQMeter_unipolar.png"
 
           Rectangle {
             anchors {
@@ -349,11 +372,26 @@ Item {
             height: customDeckSwitchAcVariantProp.value ? (Math.min(deckCLevelProp.value * parent.height * metersFactor, 38)) : (Math.min(deckALevelProp.value * parent.height * metersFactor, 38))
           }
           
+          // Channel Orange
+          Rectangle
+          {
+            anchors {
+                left: parent.left
+                right: parent.right
+                bottom: parent.bottom
+                bottomMargin: 24
+            }
+
+            color: "white"
+            height: 2
+          }
+
         }
         
         Rectangle {
           // color: ( (deckAssignmentProp.value == DeviceAssignment.decks_a_b) || (deckAssignmentProp.value == DeviceAssignment.decks_a_c) || (deckAssignmentProp.value == DeviceAssignment.decks_c_a) ) ? "white" : "black"
-          color: ( ( !customDeckSwitchAcVariantProp.value && (deckALevelProp.value > 1.5) ) || ( customDeckSwitchAcVariantProp.value && (deckCLevelProp.value > 1.5) ) ) ? "white" : "black"
+          // color: ( ( !customDeckSwitchAcVariantProp.value && (deckALevelProp.value > 1.5) ) || ( customDeckSwitchAcVariantProp.value && (deckCLevelProp.value > 1.5) ) ) ? "white" : "black"
+          color: ( ( !customDeckSwitchAcVariantProp.value && (deckALevelProp.value > 0.99) ) || ( customDeckSwitchAcVariantProp.value && (deckCLevelProp.value > 0.99) ) ) ? "white" : "black"
           anchors {
             right: parent.right
             rightMargin: 6
@@ -377,7 +415,8 @@ Item {
           horizontalAlignment: Text.AlignRight
           text: customDeckSwitchAcVariantProp.value ? "C" : "A"
           // color: ( (deckAssignmentProp.value == DeviceAssignment.decks_a_b) || (deckAssignmentProp.value == DeviceAssignment.decks_a_c) || (deckAssignmentProp.value == DeviceAssignment.decks_c_a) ) ? "black" : "white"
-          color: ( ( !customDeckSwitchAcVariantProp.value && (deckALevelProp.value > 1.5) ) || ( customDeckSwitchAcVariantProp.value && (deckCLevelProp.value > 1.5) ) ) ? "black" : "white"
+          // color: ( ( !customDeckSwitchAcVariantProp.value && (deckALevelProp.value > 1.5) ) || ( customDeckSwitchAcVariantProp.value && (deckCLevelProp.value > 1.5) ) ) ? "black" : "white"
+          color: ( ( !customDeckSwitchAcVariantProp.value && (deckALevelProp.value > 0.99) ) || ( customDeckSwitchAcVariantProp.value && (deckCLevelProp.value > 0.99) ) ) ? "black" : "white"
         }
 
       }
@@ -397,7 +436,8 @@ Item {
             right: parent.right
             bottom: parent.bottom
           }
-          source: "Images/EQMeter_bipolar.png"
+          // source: "Images/EQMeter_bipolar.png"
+          source: "Images/EQMeter_unipolar.png"
 
           Rectangle {
             anchors {
@@ -410,11 +450,26 @@ Item {
             height: Math.min(deckBLevelProp.value * parent.height * metersFactor, 38)
           }
           
+          // Channel Orange
+          Rectangle
+          {
+            anchors {
+                left: parent.left
+                right: parent.right
+                bottom: parent.bottom
+                bottomMargin: 24
+            }
+
+            color: "white"
+            height: 2
+          }
+
         }
       
         Rectangle {
           // color: ( (deckAssignmentProp.value == DeviceAssignment.decks_a_b) || (deckAssignmentProp.value == DeviceAssignment.decks_b_d) ) ? "white" : "black"
-          color: (deckBLevelProp.value > 1.5) ? "white" : "black"
+          // color: (deckBLevelProp.value > 1.5) ? "white" : "black"
+          color: (deckBLevelProp.value > 0.99) ? "white" : "black"
           anchors {
             right: parent.right
             rightMargin: -1
@@ -438,7 +493,8 @@ Item {
           horizontalAlignment: Text.AlignRight
           text: "B"
           // color: ( (deckAssignmentProp.value == DeviceAssignment.decks_a_b) || (deckAssignmentProp.value == DeviceAssignment.decks_b_d) ) ? "black" : "white"
-          color: (deckBLevelProp.value > 1.5) ? "black" : "white"
+          // color: (deckBLevelProp.value > 1.5) ? "black" : "white"
+          color: (deckBLevelProp.value > 0.99) ? "black" : "white"
         }
 
       }
@@ -458,7 +514,8 @@ Item {
             right: parent.right
             bottom: parent.bottom
           }
-          source: "Images/EQMeter_bipolar.png"
+          // source: "Images/EQMeter_bipolar.png"
+          source: "Images/EQMeter_unipolar.png"
 
           Rectangle {
             anchors {
@@ -470,12 +527,27 @@ Item {
             color: "white"
             height: Math.min(deckDLevelProp.value * parent.height * metersFactor, 38)
           }
+          
+          // Channel Orange
+          Rectangle
+          {
+            anchors {
+                left: parent.left
+                right: parent.right
+                bottom: parent.bottom
+                bottomMargin: 24
+            }
+
+            color: "white"
+            height: 2
+          }
 
         }
       
         Rectangle {
           // color: ( (deckAssignmentProp.value == DeviceAssignment.decks_c_d) || (deckAssignmentProp.value == DeviceAssignment.decks_b_d) ) ? "white" : "black"
-          color: (deckDLevelProp.value > 1.5) ? "white" : "black"
+          // color: (deckDLevelProp.value > 1.5) ? "white" : "black"
+          color: (deckDLevelProp.value > 0.99) ? "white" : "black"
           anchors {
             right: parent.right
             rightMargin: -1
@@ -499,7 +571,8 @@ Item {
           horizontalAlignment: Text.AlignRight
           text: "D"
           // color: ( (deckAssignmentProp.value == DeviceAssignment.decks_c_d) || (deckAssignmentProp.value == DeviceAssignment.decks_b_d) ) ? "black" : "white"
-          color: (deckDLevelProp.value > 1.5) ? "black" : "white"
+          // color: (deckDLevelProp.value > 1.5) ? "black" : "white"
+          color: (deckDLevelProp.value > 0.99) ? "black" : "white"
         }
         
       }

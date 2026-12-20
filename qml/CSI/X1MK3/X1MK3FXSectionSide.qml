@@ -21,7 +21,8 @@ Module
   MappingPropertyDescriptor { path: module.propertiesPath + ".primary_fx_unit"; type: MappingPropertyDescriptor.Integer; value: module.primaryUnitIdx }
   MappingPropertyDescriptor { path: module.propertiesPath + ".secondary_fx_unit"; type: MappingPropertyDescriptor.Integer; value: module.secondaryUnitIdx }
 
-  MappingPropertyDescriptor { id: lastActiveKnobProp; path: module.propertiesPath + ".last_active_knob"; type: MappingPropertyDescriptor.Integer; value: 1 }
+  // MappingPropertyDescriptor { id: lastActiveKnobProp; path: module.propertiesPath + ".last_active_knob"; type: MappingPropertyDescriptor.Integer; value: 1 }
+  MappingPropertyDescriptor { id: lastActiveKnobProp; path: module.propertiesPath + ".last_active_knob"; type: MappingPropertyDescriptor.Integer; value: 0 }
 
   // Screen
   KontrolScreen { name: "fx_screen"; propertiesPath: module.propertiesPath; flavor: ScreenFlavor.X1MK3_FX }
@@ -150,6 +151,12 @@ Module
     Wire { from: "%surface%.knobs.2"; to: KnobScriptAdapter { onTurn: { lastActiveKnobProp.value = 2 } } }
     Wire { from: "%surface%.knobs.3"; to: KnobScriptAdapter { onTurn: { lastActiveKnobProp.value = 3 } } }
     Wire { from: "%surface%.knobs.4"; to: KnobScriptAdapter { onTurn: { lastActiveKnobProp.value = 4 } } }
+    
+    // Wire { from: "%surface%.buttons.1"; to: ButtonScriptAdapter { onPress: { lastActiveKnobProp.value = 1 } } }
+    Wire { from: "%surface%.buttons.2"; to: ButtonScriptAdapter { onPress: { lastActiveKnobProp.value = 2 } } }
+    Wire { from: "%surface%.buttons.3"; to: ButtonScriptAdapter { onPress: { lastActiveKnobProp.value = 3 } } }
+    Wire { from: "%surface%.buttons.4"; to: ButtonScriptAdapter { onPress: { lastActiveKnobProp.value = 4 } } }
+    
   }
 
   // Soft takeover
