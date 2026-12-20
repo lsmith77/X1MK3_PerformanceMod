@@ -1,4 +1,4 @@
-# X1MK3 Performance Mod v14d (Traktor 4.5.1)
+# X1MK3 Performance Mod v16 (Traktor 4.6.0)
 
 **Professional, production-ready X1 customization for Traktor Pro**
 
@@ -10,8 +10,8 @@
 
 A comprehensive, community-driven performance customization for the Traktor X1MK3 controller. Created and maintained as an open-source project.
 
-**Version:** 14d  
-**Traktor:** 4.5.1  
+**Version:** 16  
+**Traktor:** 4.6.0  
 **Status:** Stable & Production-Ready  
 **Creator:** [@Sûlherokhh](https://community.native-instruments.com/profile/S%C3%BClherokhh) (with contributions from [@Stevan](https://community.native-instruments.com/profile/Stevan), [@spinlud](https://community.native-instruments.com/profile/spinlud), [@pixel](https://community.native-instruments.com/profile/pixel), and the community)
 
@@ -432,7 +432,14 @@ If you enjoy this mod, consider supporting the creator:
 
 Every version, including betas, is on the [Releases](https://github.com/lsmith77/X1MK3_PerformanceMod/releases) page with the original forum post.
 
-### v14d (Current)
+### v16 (Current)
+
+- Traktor 4.6.0
+- FX selection display bug fixed
+- Channel Meter Headroom in the Mixer Overlay
+- Includes v15 beta 1: Preview Player stripe in Setup fixed; deck letters C and D always shown black on white
+
+### v14d
 
 - Traktor 4.5.1
 - Hotcues 5-8 toggle on REV, per deck (Setup Page 4, L2)
@@ -550,8 +557,8 @@ These standard X1MK3 hardware features are not customized by the performance mod
 
 ---
 
-**Last Updated:** October 8, 2026  
-**Version:** 14d (Traktor 4.5.1)  
+**Last Updated:** December 20, 2026  
+**Version:** 16 (Traktor 4.6.0)  
 **Status:** Stable & Production-Ready
 
 Enjoy optimized X1 control! 🦋🎧
